@@ -65,6 +65,11 @@ class User extends Authenticatable
         return $this->hasMany(DeliveryAddress::class);
     }
 
+    public function deliveryAddresses()
+    {
+        return $this->hasMany(DeliveryAddress::class);
+    }
+
     public function cartItems()
     {
         return $this->hasMany(CartItem::class);

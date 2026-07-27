@@ -6,10 +6,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     
     <!-- Back Button -->
-    <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-navy-600 hover:text-teal-600 mb-8 group transition-colors">
-        <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-        KEMBALI KE KATALOG
-    </a>
+     <x-back-button :href="route('home')" class="mb-8" label="Kembali ke Katalog" />
 
     <!-- Product Grid Detail Container (Rounded Tokopedia-Style Layout) -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -22,8 +19,8 @@
                     
                     <!-- Thumbnail -->
                     <div class="aspect-square bg-sand-50 rounded-[12px] overflow-hidden flex items-center justify-center border border-sand-200">
-                        @if($product->image_url)
-                            <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, ['http://', 'https://']) ? $product->image_url : (\Illuminate\Support\Str::startsWith($product->image_url, 'images/') ? asset($product->image_url) : asset('storage/' . $product->image_url)) }}" alt="{{ $product->name }}" class="object-cover w-full h-full">
+                        @if($product->image_src)
+                            <img src="{{ $product->image_src }}" alt="{{ $product->name }}" class="object-cover w-full h-full">
                         @else
                             <svg class="w-16 h-16 text-sand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"></path></svg>
                         @endif

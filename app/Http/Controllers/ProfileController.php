@@ -52,7 +52,7 @@ class ProfileController extends Controller
 
         $user->update($data);
 
-        return redirect()->route('profile')->with('success', 'Foto & profil Anda berhasil diperbarui!');
+        return redirect()->route('profile')->with('success', 'Profil Anda berhasil diperbarui!');
     }
 
     public function partnership()

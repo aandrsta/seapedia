@@ -5,11 +5,9 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     
-    <!-- Back Button -->
-    <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-500 hover:text-teal-500 mb-8 group transition-colors">
-        <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-        Kembali ke Katalog
-    </a>
+    <div class="mb-8">
+        <x-back-button :href="route('products.index')" label="Kembali ke Katalog" />
+    </div>
 
     <!-- Store Info Banner (Clean Modern Light Theme) -->
     <div class="bg-white rounded-[24px] border border-sand-200 shadow-[0_10px_30px_rgba(11,19,43,0.05)] mb-10 p-8 sm:p-10">
@@ -92,7 +90,7 @@
     <div>
         <h2 class="text-xl font-bold text-navy-800 mb-6">Produk dari Toko Ini</h2>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 gap-y-12">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 gap-y-8">
             @forelse($store->products as $index => $product)
                 <x-product-card :product="$product" :index="$index" :bg-card="true" />
             @empty

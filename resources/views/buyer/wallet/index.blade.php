@@ -8,10 +8,7 @@
         
         <!-- Breadcrumb & Header -->
         <div class="mb-8 flex items-center justify-between">
-            <a href="{{ route('profile') }}" class="text-xs font-bold text-teal-600 hover:text-teal-500 flex items-center gap-1 transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
-                Kembali ke Profil
-            </a>
+            <x-back-button :href="route('profile')" label="Kembali ke Profil" />
         </div>
 
         <div class="mb-10 text-left animate-cinematic">

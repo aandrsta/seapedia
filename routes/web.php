@@ -60,6 +60,13 @@ Route::middleware('auth')->group(function () {
         Route::middleware('role:buyer')->group(function () {
             Route::get('/buyer/wallet', [\App\Http\Controllers\Buyer\WalletController::class, 'index'])->name('buyer.wallet');
             Route::post('/buyer/wallet/topup', [\App\Http\Controllers\Buyer\WalletController::class, 'topup'])->name('buyer.wallet.topup');
+
+            // Address Management Routes
+            Route::get('/buyer/addresses', [\App\Http\Controllers\Buyer\AddressController::class, 'index'])->name('buyer.addresses.index');
+            Route::post('/buyer/addresses', [\App\Http\Controllers\Buyer\AddressController::class, 'store'])->name('buyer.addresses.store');
+            Route::put('/buyer/addresses/{address}', [\App\Http\Controllers\Buyer\AddressController::class, 'update'])->name('buyer.addresses.update');
+            Route::delete('/buyer/addresses/{address}', [\App\Http\Controllers\Buyer\AddressController::class, 'destroy'])->name('buyer.addresses.destroy');
+            Route::patch('/buyer/addresses/{address}/default', [\App\Http\Controllers\Buyer\AddressController::class, 'setDefault'])->name('buyer.addresses.setDefault');
         });
 
         Route::get('/dashboard/seller', function () {

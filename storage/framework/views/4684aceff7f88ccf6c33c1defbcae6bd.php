@@ -94,7 +94,7 @@ unset($__errorArgs, $__bag); ?>
                         <p class="text-xs text-sand-500 font-semibold mb-4">@ <?php echo e($user->username); ?></p>
 
                         <button type="submit" class="btn btn-primary btn-sm w-full text-[10px] font-black uppercase tracking-wider py-2">
-                            Simpan Perubahan Foto & Profile
+                            Simpan Perubahan Profile
                         </button>
                     </form>
                     
@@ -129,7 +129,7 @@ unset($__errorArgs, $__bag); ?>
                 
                 <!-- Buyer Financial Summary -->
                 <div class="card p-6 bg-white border border-sand-300 shadow-warm rounded-[20px] animate-cinematic delay-200">
-                    <h3 class="text-xs font-black text-navy-900 uppercase tracking-widest mb-4">Ringkasan Akun Buyer</h3>
+                    <h3 class="text-xs font-black text-navy-900 uppercase tracking-widest mb-4">Ringkasan Akun</h3>
                     
                     <div class="space-y-4">
                         <!-- Wallet Balance -->
@@ -140,7 +140,6 @@ unset($__errorArgs, $__bag); ?>
                                 </div>
                                 <div>
                                     <h4 class="text-xs font-black text-navy-950 uppercase tracking-wider">Saldo Wallet</h4>
-                                    <p class="text-[10px] text-sand-500 font-semibold">Dompet Digital Belanja</p>
                                 </div>
                             </div>
                             <div class="text-right">
@@ -152,6 +151,21 @@ unset($__errorArgs, $__bag); ?>
                             </div>
                         </div>
 
+                        <!-- Delivery Address -->
+                        <div class="flex items-center justify-between p-4 rounded-[14px] bg-sand-50/50 border border-sand-200/80">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 bg-teal-100 text-teal-600 rounded-[10px]">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-black text-navy-950 uppercase tracking-wider">Alamat Pengiriman</h4>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <a href="<?php echo e(route('buyer.addresses.index')); ?>" class="text-[10px] text-teal-600 hover:text-teal-500 font-bold block mt-0.5 underline underline-offset-2 transition-colors">Kelola Alamat</a>
+                            </div>
+                        </div>
+
                         <!-- Order History Count -->
                         <div class="flex items-center justify-between p-4 rounded-[14px] bg-sand-50/50 border border-sand-200/80">
                             <div class="flex items-center gap-3">
@@ -160,7 +174,7 @@ unset($__errorArgs, $__bag); ?>
                                 </div>
                                 <div>
                                     <h4 class="text-xs font-black text-navy-950 uppercase tracking-wider">Riwayat Pesanan</h4>
-                                    <p class="text-[10px] text-sand-500 font-semibold">Semua transaksi pembelian</p>
+                                    
                                 </div>
                             </div>
                             <div class="text-right">

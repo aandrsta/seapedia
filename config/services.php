@@ -31,4 +31,9 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'binderbyte' => [
+        'key' => env('BINDERBYTE_API_KEY'),
+        'url' => env('BINDERBYTE_API_URL', 'https://api.binderbyte.com/v1')
+    ]
+
 ];

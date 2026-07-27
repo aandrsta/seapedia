@@ -15,6 +15,23 @@ class Product extends Model
         'rating'     => 'decimal:1',
     ];
 
+    public function getImageSrcAttribute()
+    {
+        if (!$this->image_url) {
+            return null;
+        }
+
+        if (\Illuminate\Support\Str::startsWith($this->image_url, ['http://', 'https://'])) {
+            return $this->image_url;
+        }
+
+        if (\Illuminate\Support\Str::startsWith($this->image_url, 'images/')) {
+            return asset($this->image_url);
+        }
+
+        return asset('storage/' . $this->image_url);
+    }
+
     public function store()
     {
         return $this->belongsTo(Store::class);

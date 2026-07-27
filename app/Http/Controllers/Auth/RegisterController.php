@@ -31,24 +31,26 @@ class RegisterController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $user = User::create([
-            'name'     => $request->name,
-            'username' => $request->username,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($request, &$user) {
+            $user = User::create([
+                'name'     => $request->name,
+                'username' => $request->username,
+                'email'    => $request->email,
+                'password' => Hash::make($request->password),
+            ]);
 
-        // Assign default 'buyer' role
-        UserRole::create([
-            'user_id' => $user->id,
-            'role'    => 'buyer',
-        ]);
+            // Assign default 'buyer' role
+            UserRole::create([
+                'user_id' => $user->id,
+                'role'    => 'buyer',
+            ]);
 
-        // Initialize default buyer wallet
-        Wallet::create([
-            'user_id' => $user->id,
-            'balance' => 0.00,
-        ]);
+            // Initialize default buyer wallet
+            Wallet::create([
+                'user_id' => $user->id,
+                'balance' => 0.00,
+            ]);
+        });
 
         // Auto-login the new user as buyer
         Auth::login($user);

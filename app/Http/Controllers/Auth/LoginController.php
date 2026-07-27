@@ -41,13 +41,16 @@ class LoginController extends Controller
 
             // Auto-assign active_role on login
             if (count($roles) === 1) {
-                // Only one role — set it immediately (covers the common buyer-only case)
+                // Only one role — set it immediately
                 session(['active_role' => $roles[0]]);
             } elseif (in_array('admin', $roles)) {
                 session(['active_role' => 'admin']);
+            } elseif (in_array('buyer', $roles)) {
+                // Default to buyer if user has buyer role among multiple roles
+                session(['active_role' => 'buyer']);
             } else {
-                // Multiple roles — clear so EnsureRoleSelected redirects to select-role when needed
-                session()->forget('active_role');
+                // Default to first available role
+                session(['active_role' => $roles[0]]);
             }
 
             return redirect()->intended(route('home'));

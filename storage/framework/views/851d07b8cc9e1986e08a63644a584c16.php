@@ -12,17 +12,12 @@
 } ?>
 <?php unset($__defined_vars); ?>
 
-<?php
-    $locations = ['Kota Jakarta Utara', 'Kota Surabaya', 'Kota Makassar', 'Kota Ambon', 'Kota Medan'];
-    $storeLocation = $locations[$product->store->id % 5] ?? 'Indonesia';
-?>
-
 <a href="<?php echo e(route('products.show', $product->id)); ?>" class="group block animate-cinematic" style="animation-delay: <?php echo e(100 + ($index * 50)); ?>ms;">
     <div class="flex flex-col h-full <?php echo e($bgCard ? 'bg-white p-3.5 rounded-[16px] border border-sand-200 shadow-sm hover:shadow-warm transition-all duration-300' : ''); ?>">
         <!-- Edge-to-edge Thumbnail (1:1 aspect-square) -->
         <div class="relative aspect-square w-full rounded-[12px] bg-sand-200 overflow-hidden mb-3 border border-sand-300/40 group-hover:shadow-warm-lg transition-all duration-300">
-            <?php if($product->image_url): ?>
-                <img src="<?php echo e(\Illuminate\Support\Str::startsWith($product->image_url, ['http://', 'https://']) ? $product->image_url : (\Illuminate\Support\Str::startsWith($product->image_url, 'images/') ? asset($product->image_url) : asset('storage/' . $product->image_url))); ?>" 
+            <?php if($product->image_src): ?>
+                <img src="<?php echo e($product->image_src); ?>" 
                      alt="<?php echo e($product->name); ?>" 
                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103">
             <?php else: ?>
@@ -78,7 +73,7 @@
                     </div>
                     <div class="absolute inset-0 transition-transform duration-300 transform translate-y-full group-hover:translate-y-0 text-teal-600 flex items-center gap-0.5">
                         <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        <?php echo e($storeLocation); ?>
+                        <?php echo e($product->store->location); ?>
 
                     </div>
                 </div>

@@ -316,8 +316,8 @@
                         <div class="flex flex-col h-full">
                             {{-- Image Container (1:1 aspect-square) --}}
                             <div class="relative aspect-square w-full rounded-[12px] bg-sand-200 overflow-hidden border border-sand-300/40 group-hover:shadow-warm-lg transition-all duration-300">
-                                @if($product->image_url)
-                                    <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, ['http://', 'https://']) ? $product->image_url : (\Illuminate\Support\Str::startsWith($product->image_url, 'images/') ? asset($product->image_url) : asset('storage/' . $product->image_url)) }}"
+                                @if($product->image_src)
+                                    <img src="{{ $product->image_src }}"
                                          alt="{{ $product->name }}"
                                          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
                                          loading="lazy">
@@ -412,8 +412,8 @@
                     <div class="flex flex-col h-full ">
                         {{-- Thumbnail Container (1:1 square) --}}
                         <div class="relative aspect-square w-full bg-sand-200 rounded-[12px] overflow-hidden border border-sand-300/40 group-hover:shadow-warm-lg transition-all duration-300">
-                            @if($product->image_url)
-                                <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, ['http://', 'https://']) ? $product->image_url : (\Illuminate\Support\Str::startsWith($product->image_url, 'images/') ? asset($product->image_url) : asset('storage/' . $product->image_url)) }}"
+                            @if($product->image_src)
+                                <img src="{{ $product->image_src }}"
                                      alt="{{ $product->name }}"
                                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
                                      loading="lazy">

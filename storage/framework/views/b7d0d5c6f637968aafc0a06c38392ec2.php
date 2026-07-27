@@ -97,7 +97,7 @@
                             <!-- Menu Items -->
                             <div class="py-2">
                                 <?php if(session('active_role') == "buyer"): ?>
-                                <!-- Lihat Profil -->
+                                 <!-- Lihat Profil -->
                                 <a href="<?php echo e(route('profile')); ?>"
                                    @click="profileOpen = false"
                                    class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-navy-800 hover:bg-sand-50 hover:text-teal-700 transition-colors group">

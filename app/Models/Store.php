@@ -16,6 +16,12 @@ class Store extends Model
         return null;
     }
 
+    public function getLocationAttribute()
+    {
+        $locations = ['Kota Jakarta Utara', 'Kota Surabaya', 'Kota Makassar', 'Kota Ambon', 'Kota Medan'];
+        return $locations[$this->id % 5] ?? 'Indonesia';
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
