@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Store extends Model
 {
-    protected $fillable = ['user_id', 'name', 'logo', 'description'];
+    protected $fillable = ['user_id', 'name', 'logo', 'description', 'city_id', 'address'];
 
     public function getLogoUrlAttribute()
     {
@@ -18,6 +18,10 @@ class Store extends Model
 
     public function getLocationAttribute()
     {
+        if ($this->address) {
+            return $this->address;
+        }
+
         $locations = ['Kota Jakarta Utara', 'Kota Surabaya', 'Kota Makassar', 'Kota Ambon', 'Kota Medan'];
         return $locations[$this->id % 5] ?? 'Indonesia';
     }

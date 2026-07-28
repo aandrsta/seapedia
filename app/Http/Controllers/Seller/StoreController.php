@@ -28,6 +28,8 @@ class StoreController extends Controller
             'name' => ['required', 'string', 'max:255', 'unique:stores,name'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'city_id' => ['nullable', 'string', 'max:50'],
+            'address' => ['nullable', 'string', 'max:1000'],
         ], [
             'name.required' => 'Nama toko wajib diisi.',
             'name.unique' => 'Nama toko sudah digunakan oleh penjual lain.',
@@ -50,6 +52,8 @@ class StoreController extends Controller
             'name' => $request->name,
             'logo' => $logoPath,
             'description' => $request->description,
+            'city_id' => $request->city_id,
+            'address' => $request->address,
         ]);
 
         return redirect()->route('dashboard.seller')->with('success', 'Toko Anda berhasil dibuat! Selamat berjualan.');
@@ -76,6 +80,8 @@ class StoreController extends Controller
             'name' => ['required', 'string', 'max:255', 'unique:stores,name,' . $store->id],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'city_id' => ['nullable', 'string', 'max:50'],
+            'address' => ['nullable', 'string', 'max:1000'],
         ], [
             'name.required' => 'Nama toko wajib diisi.',
             'name.unique' => 'Nama toko sudah digunakan oleh penjual lain.',
@@ -91,6 +97,8 @@ class StoreController extends Controller
         $data = [
             'name' => $request->name,
             'description' => $request->description,
+            'city_id' => $request->city_id ?: $store->city_id,
+            'address' => $request->address ?: $store->address,
         ];
 
         if ($request->hasFile('logo')) {

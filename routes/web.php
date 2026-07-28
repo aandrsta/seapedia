@@ -66,7 +66,11 @@ Route::middleware('auth')->group(function () {
             Route::post('/buyer/addresses', [\App\Http\Controllers\Buyer\AddressController::class, 'store'])->name('buyer.addresses.store');
             Route::put('/buyer/addresses/{address}', [\App\Http\Controllers\Buyer\AddressController::class, 'update'])->name('buyer.addresses.update');
             Route::delete('/buyer/addresses/{address}', [\App\Http\Controllers\Buyer\AddressController::class, 'destroy'])->name('buyer.addresses.destroy');
-            Route::patch('/buyer/addresses/{address}/default', [\App\Http\Controllers\Buyer\AddressController::class, 'setDefault'])->name('buyer.addresses.setDefault');
+            // Cart Routes
+            Route::get('/cart', [\App\Http\Controllers\Buyer\CartController::class, 'index'])->name('cart.index');
+            Route::post('/cart/add', [\App\Http\Controllers\Buyer\CartController::class, 'store'])->name('cart.store');
+            Route::put('/cart/{cartItem}', [\App\Http\Controllers\Buyer\CartController::class, 'update'])->name('cart.update');
+            Route::delete('/cart/{cartItem}', [\App\Http\Controllers\Buyer\CartController::class, 'destroy'])->name('cart.destroy');
         });
 
         Route::get('/dashboard/seller', function () {

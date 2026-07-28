@@ -83,12 +83,42 @@
                     </div>
                 @else
                     @if(session('active_role') === 'buyer')
-                        <div class="p-4 bg-teal-50 border border-teal-150 rounded-[12px] space-y-3">
-                            <p class="text-[10px] text-teal-800 font-bold leading-normal uppercase tracking-wider">Checkout level 3 tersedia di rilis berikutnya.</p>
-                            <button class="btn btn-primary btn-lg w-full rounded-[8px] disabled:opacity-50 disabled:cursor-not-allowed text-xs font-black tracking-widest" disabled>
-                                TAMBAH KERANJANG
+                        <form action="{{ route('cart.store') }}" method="POST" class="space-y-4" x-data="{ qty: 1, maxStock: {{ $product->stock }} }">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}">
+                            
+                            <div>
+                                <label class="block text-xs font-bold text-navy-800 mb-1.5">Atur Jumlah Pembelian</label>
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center border border-sand-300 rounded-xl bg-sand-50 p-1">
+                                        <button type="button" @click="if (qty > 1) qty--" 
+                                            class="w-8 h-8 rounded-lg bg-white shadow-xs border border-sand-200 text-navy-800 font-black text-sm flex items-center justify-center hover:bg-sand-100 transition-all active:scale-95 disabled:opacity-40"
+                                            :disabled="qty <= 1">
+                                            -
+                                        </button>
+                                        <input type="number" name="quantity" x-model.number="qty" 
+                                            @input="if (qty < 1 || !qty) qty = 1; if (qty > maxStock) qty = maxStock;"
+                                            min="1" :max="maxStock"
+                                            class="w-14 text-center text-xs font-black text-navy-900 bg-transparent border-none focus:ring-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                        <button type="button" @click="if (qty < maxStock) qty++" 
+                                            class="w-8 h-8 rounded-lg bg-white shadow-xs border border-sand-200 text-navy-800 font-black text-sm flex items-center justify-center hover:bg-sand-100 transition-all active:scale-95 disabled:opacity-40"
+                                            :disabled="qty >= maxStock">
+                                            +
+                                        </button>
+                                    </div>
+                                    <span class="text-xs text-sand-500 font-medium">Stok: <strong class="text-navy-800 font-bold" x-text="maxStock"></strong></span>
+                                </div>
+                            </div>
+
+                            <button type="submit" 
+                                class="btn btn-primary btn-lg w-full rounded-xl text-xs font-black tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-95"
+                                :disabled="maxStock <= 0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                                </svg>
+                                + KERANJANG
                             </button>
-                        </div>
+                        </form>
                     @else
                         <div class="p-4 bg-sand-50 border border-sand-200 rounded-[12px] text-center text-xs">
                             <p class="text-sand-600 font-medium">
