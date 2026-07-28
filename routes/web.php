@@ -71,6 +71,15 @@ Route::middleware('auth')->group(function () {
             Route::post('/cart/add', [\App\Http\Controllers\Buyer\CartController::class, 'store'])->name('cart.store');
             Route::put('/cart/{cartItem}', [\App\Http\Controllers\Buyer\CartController::class, 'update'])->name('cart.update');
             Route::delete('/cart/{cartItem}', [\App\Http\Controllers\Buyer\CartController::class, 'destroy'])->name('cart.destroy');
+
+            // Checkout Routes
+            Route::get('/checkout', [\App\Http\Controllers\Buyer\CheckoutController::class, 'index'])->name('checkout.index');
+            Route::post('/checkout/process', [\App\Http\Controllers\Buyer\CheckoutController::class, 'process'])->name('checkout.process');
+            Route::get('/checkout/success/{order}', [\App\Http\Controllers\Buyer\CheckoutController::class, 'success'])->name('checkout.success');
+
+            // Order History Routes
+            Route::get('/buyer/orders', [\App\Http\Controllers\Buyer\OrderHistoryController::class, 'index'])->name('buyer.orders.index');
+            Route::get('/buyer/orders/{order}', [\App\Http\Controllers\Buyer\OrderHistoryController::class, 'show'])->name('buyer.orders.show');
         });
 
         Route::get('/dashboard/seller', function () {

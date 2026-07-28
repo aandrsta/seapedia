@@ -243,11 +243,17 @@
                         <span class="text-base font-black text-teal-700" x-text="formatRupiah(getGrandTotal())">Rp 0</span>
                     </div>
 
-                    <button class="btn btn-primary btn-lg w-full rounded-xl text-xs font-black tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-95"
-                        :disabled="getSelectedItemsCount() === 0"
-                        :class="{ 'opacity-50 cursor-not-allowed': getSelectedItemsCount() === 0 }">
-                        CHECKOUT
-                    </button>
+                    <form action="{{ route('checkout.index') }}" method="GET" @submit="
+                        let ids = Object.keys(selectedItems).filter(id => !!selectedItems[id]);
+                        $refs.cartItemIdsInput.value = ids.join(',');
+                    ">
+                        <input type="hidden" name="cart_item_ids" x-ref="cartItemIdsInput">
+                        <button type="submit" class="btn btn-primary btn-lg w-full rounded-xl text-xs font-black tracking-wider flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-95"
+                            :disabled="getSelectedItemsCount() === 0"
+                            :class="{ 'opacity-50 cursor-not-allowed': getSelectedItemsCount() === 0 }">
+                            CHECKOUT
+                        </button>
+                    </form>
                 </div>
 
             </div>

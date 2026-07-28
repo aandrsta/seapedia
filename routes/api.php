@@ -7,7 +7,6 @@ use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\Seller\StoreController as ApiStoreController;
 use App\Http\Controllers\Api\Seller\ProductController as ApiProductController;
-use App\Http\Controllers\Api\ShippingController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -36,9 +35,6 @@ Route::get('/location/provinces', [\App\Http\Controllers\Api\LocationController:
 Route::get('/location/regencies/{provinceId}', [\App\Http\Controllers\Api\LocationController::class, 'regencies']);
 Route::get('/location/districts/{regencyId}', [\App\Http\Controllers\Api\LocationController::class, 'districts']);
 Route::get('/location/subdistricts/{districtId}', [\App\Http\Controllers\Api\LocationController::class, 'subdistricts']);
-
-// Shipping Binderbyte & Hybrid routes
-Route::post('/shipping/calculate', [ShippingController::class, 'calculate']);
 
 // Protected API routes
 Route::middleware('auth:sanctum')->group(function () {
