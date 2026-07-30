@@ -9,12 +9,11 @@
         <!-- Header -->
         <div class="mb-8 flex items-center justify-between">
             <x-back-button :href="route('products.index')" label="Ke Katalog Produk" />
-            <span class="text-xs font-bold text-sand-500 uppercase tracking-widest">AKUN PEMBELI</span>
+            
         </div>
 
         <div class="mb-8">
             <h1 class="text-3xl font-black text-navy-900 tracking-tight">Riwayat Pesanan Saya</h1>
-            <p class="text-xs text-sand-500 font-medium mt-1">Pantau status pesanan, riwayat belanja hasil laut, dan rincian transaksi Anda.</p>
         </div>
 
         <x-alert />
@@ -63,95 +62,13 @@
                 <h3 class="text-base font-black text-navy-900">Belum Ada Pesanan</h3>
                 <p class="text-xs text-sand-500 font-medium mt-1 mb-6">Anda belum memiliki riwayat pesanan dengan status ini.</p>
                 <a href="{{ route('products.index') }}" class="btn btn-primary btn-md rounded-xl text-xs font-bold px-5 inline-flex items-center gap-2">
-                    Mulai Belanja Produk Laut
+                    Mulai Belanja
                 </a>
             </div>
         @else
             <div class="space-y-4">
                 @foreach($orders as $order)
-                    @php
-                        $statusBadgeClass = match($order->status) {
-                            'sedang_dikemas' => 'bg-amber-100 text-amber-800 border-amber-200',
-                            'menunggu_pengirim' => 'bg-sky-100 text-sky-800 border-sky-200',
-                            'sedang_dikirim' => 'bg-indigo-100 text-indigo-800 border-indigo-200',
-                            'pesanan_selesai' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                            'dikembalikan' => 'bg-coral-100 text-coral-800 border-coral-200',
-                            default => 'bg-sand-100 text-sand-800 border-sand-200'
-                        };
-                        $statusLabel = match($order->status) {
-                            'sedang_dikemas' => 'Sedang Dikemas',
-                            'menunggu_pengirim' => 'Menunggu Driver',
-                            'sedang_dikirim' => 'Sedang Dikirim Driver',
-                            'pesanan_selesai' => 'Pesanan Selesai',
-                            'dikembalikan' => 'Dikembalikan',
-                            default => $order->status
-                        };
-                        $firstItem = $order->items->first();
-                        $extraItemCount = $order->items->count() - 1;
-                    @endphp
-
-                    <div class="bg-white rounded-[20px] border border-sand-300 shadow-warm p-5 hover:border-sand-400 transition-all space-y-4">
-                        
-                        <!-- Order Card Header -->
-                        <div class="flex items-center justify-between border-b border-sand-150 pb-3 gap-2 flex-wrap">
-                            <div class="flex items-center gap-3">
-                                <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center font-black text-xs shrink-0">
-                                    {{ strtoupper(substr($order->store->name ?? 'SEAPEDIA', 0, 2)) }}
-                                </span>
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <h3 class="text-xs font-black text-navy-900 uppercase tracking-wider">{{ $order->store->name ?? 'Toko Seapedia' }}</h3>
-                                        <span class="text-[10px] text-sand-400 font-mono">#{{ $order->order_number }}</span>
-                                    </div>
-                                    <p class="text-[10px] text-sand-500 font-medium mt-0.5">
-                                        Tanggal: {{ $order->created_at->translatedFormat('d M Y, H:i') }}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <span class="px-2.5 py-1 text-[10px] font-black rounded-full border uppercase tracking-wider {{ $statusBadgeClass }}">
-                                {{ $statusLabel }}
-                            </span>
-                        </div>
-
-                        <!-- Item Snippet -->
-                        @if($firstItem)
-                            <div class="flex items-center gap-4 py-1">
-                                <div class="w-14 h-14 rounded-xl border border-sand-200 overflow-hidden shrink-0 bg-sand-100">
-                                    @if($firstItem->product && $firstItem->product->image_src)
-                                        <img src="{{ $firstItem->product->image_src }}" alt="{{ $firstItem->product_name }}" class="w-full h-full object-cover">
-                                    @else
-                                        <div class="w-full h-full flex items-center justify-center text-sand-400 font-bold text-[10px]">NO IMG</div>
-                                    @endif
-                                </div>
-
-                                <div class="flex-grow min-w-0">
-                                    <h4 class="text-xs font-bold text-navy-900 truncate">{{ $firstItem->product_name }}</h4>
-                                    <p class="text-[11px] text-sand-500 font-medium mt-0.5">
-                                        {{ $firstItem->quantity }} barang x Rp {{ number_format($firstItem->product_price, 0, ',', '.') }}
-                                    </p>
-                                    @if($extraItemCount > 0)
-                                        <p class="text-[10px] font-bold text-teal-600 mt-1">
-                                            + {{ $extraItemCount }} produk lainnya
-                                        </p>
-                                    @endif
-                                </div>
-                            </div>
-                        @endif
-
-                        <!-- Card Footer -->
-                        <div class="pt-3 border-t border-sand-150 flex items-center justify-between gap-3">
-                            <div>
-                                <span class="text-[10px] font-bold text-sand-400 uppercase tracking-widest block">Total Pesanan</span>
-                                <span class="text-sm font-black text-teal-700">Rp {{ number_format($order->total, 0, ',', '.') }}</span>
-                            </div>
-
-                            <a href="{{ route('buyer.orders.show', $order->id) }}" class="btn btn-secondary btn-sm rounded-xl text-xs font-bold px-4">
-                                Detail Pesanan
-                            </a>
-                        </div>
-
-                    </div>
+                    <x-order-card :order="$order" />
                 @endforeach
 
                 <!-- Pagination -->

@@ -6,7 +6,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     
     <div class="mb-8">
-        <x-back-button :href="route('products.index')" label="Kembali ke Katalog" />
+        <x-back-button :href="route('products.index')" label="Kembali" />
     </div>
 
     <!-- Store Info Banner (Clean Modern Light Theme) -->
@@ -45,7 +45,6 @@
             <!-- Status Box -->
             <div class="shrink-0 flex items-center gap-3">
                 <div class="px-4 py-2 rounded-xl bg-sand-50 border border-sand-200 text-center">
-                    <span class="text-[9px] font-black uppercase tracking-widest text-sand-500 block">STATUS</span>
                     <span class="text-xs font-bold text-emerald-700 flex items-center justify-center gap-1.5 mt-0.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         Aktif
@@ -66,7 +65,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                 <div class="p-4 rounded-2xl bg-sand-50/60 border border-sand-200/80 hover:bg-sand-100/50 transition-colors">
                     <span class="text-[9px] font-black text-sand-500 uppercase tracking-widest block">JUMLAH PRODUK</span>
-                    <span class="text-base sm:text-lg font-black text-navy-900 mt-0.5 block">{{ $store->products->count() }} Items</span>
+                    <span class="text-base sm:text-lg font-black text-navy-900 mt-0.5 block">{{ $store->products->count() }} items</span>
                 </div>
                 <div class="p-4 rounded-2xl bg-sand-50/60 border border-sand-200/80 hover:bg-sand-100/50 transition-colors">
                     <span class="text-[9px] font-black text-sand-500 uppercase tracking-widest block">RATING TOKO</span>
@@ -76,7 +75,7 @@
                 </div>
                 <div class="p-4 rounded-2xl bg-sand-50/60 border border-sand-200/80 hover:bg-sand-100/50 transition-colors">
                     <span class="text-[9px] font-black text-sand-500 uppercase tracking-widest block">TOTAL TERJUAL</span>
-                    <span class="text-base sm:text-lg font-black text-navy-900 mt-0.5 block">{{ $store->products->sum('sold_count') }} Produk</span>
+                    <span class="text-base sm:text-lg font-black text-navy-900 mt-0.5 block">{{ $store->products->sum('sold_count') }} produk</span>
                 </div>
                 <div class="p-4 rounded-2xl bg-sand-50/60 border border-sand-200/80 hover:bg-sand-100/50 transition-colors">
                     <span class="text-[9px] font-black text-sand-500 uppercase tracking-widest block">BERGABUNG SEJAK</span>
@@ -92,7 +91,7 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 gap-y-8">
             @forelse($store->products as $index => $product)
-                <x-product-card :product="$product" :index="$index" :bg-card="true" />
+                <x-product-card :product="$product" :index="$index" :bg-card="true" :hide-store="true" />
             @empty
                 <div class="col-span-full py-24 text-center bg-white rounded-[24px] border border-sand-300 shadow-sm">
                     <div class="w-24 h-24 bg-sand-100 rounded-full flex items-center justify-center mx-auto mb-6">

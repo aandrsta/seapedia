@@ -11,13 +11,36 @@ use App\Models\DeliveryAddress;
 use App\Models\Review;
 use App\Models\Voucher;
 use App\Models\Promo;
+use App\Models\Category;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Hash;
 
 class DemoSeeder extends Seeder
 {
     public function run(): void
     {
+        // 0. Seed Categories
+        $categoriesData = [
+            ['name' => 'Deep Sea Gear', 'description' => 'Pancing profesional, sonar laut, jangkar, dan navigasi laut.', 'image_url' => 'images/collections/deep-sea.png'],
+            ['name' => 'Deck Wear', 'description' => 'Tas dry bag marine, kacamata terpolarisasi, dan perlengkapan deck kapal.', 'image_url' => 'images/collections/deck-wear.png'],
+            ['name' => 'Eco Exploration', 'description' => 'Baju selam neoprene, masker selam, kaki katak, dan eksplorasi bawah laut.', 'image_url' => 'images/collections/eco-dive.png'],
+            ['name' => 'Aqua Safety', 'description' => 'Peralatan keselamatan maritim, jaket pelampung, dan survival gear.', 'image_url' => 'images/collections/aqua-safety.png'],
+            ['name' => 'Marine Electronics', 'description' => 'Radar kapal, GPS marine navigator, senter waterproof, dan sonar laut.', 'image_url' => 'images/collections/marine-electronics.png'],
+            ['name' => 'Sailing Apparel', 'description' => 'Jaket parka pelaut tahan angin, sepatu boat anti-slip, dan kaos jangkar.', 'image_url' => 'images/collections/deck-wear.png'],
+        ];
+
+        $catMap = [];
+        foreach ($categoriesData as $c) {
+            $catMap[$c['name']] = Category::updateOrCreate(
+                ['slug' => Str::slug($c['name'])],
+                [
+                    'name' => $c['name'],
+                    'description' => $c['description'],
+                    'image_url' => $c['image_url'],
+                ]
+            );
+        }
         // 1. Buyer Setup
         $buyer = User::updateOrCreate(
             ['username' => 'buyer'],
@@ -70,6 +93,7 @@ class DemoSeeder extends Seeder
                 'price'       => 450000.00,
                 'stock'       => 12,
                 'category'    => 'Eco Exploration',
+                'category_id' => $catMap['Eco Exploration']->id ?? null,
                 'image_url'   => 'images/products/neoprene-wetsuit.png',
                 'sold_count'  => 312,
                 'rating'      => 4.8,
@@ -82,6 +106,7 @@ class DemoSeeder extends Seeder
                 'price'       => 180000.00,
                 'stock'       => 20,
                 'category'    => 'Eco Exploration',
+                'category_id' => $catMap['Eco Exploration']->id ?? null,
                 'image_url'   => 'images/products/diving-mask.png',
                 'sold_count'  => 540,
                 'rating'      => 4.9,
@@ -94,6 +119,7 @@ class DemoSeeder extends Seeder
                 'price'       => 320000.00,
                 'stock'       => 15,
                 'category'    => 'Eco Exploration',
+                'category_id' => $catMap['Eco Exploration']->id ?? null,
                 'image_url'   => 'images/products/diving-fins.png',
                 'sold_count'  => 198,
                 'rating'      => 4.7,
@@ -126,6 +152,7 @@ class DemoSeeder extends Seeder
                 'price'       => 350000.00,
                 'stock'       => 10,
                 'category'    => 'Deep Sea Gear',
+                'category_id' => $catMap['Deep Sea Gear']->id ?? null,
                 'image_url'   => 'images/products/fishing-rod.png',
                 'sold_count'  => 87,
                 'rating'      => 4.6,
@@ -138,6 +165,7 @@ class DemoSeeder extends Seeder
                 'price'       => 290000.00,
                 'stock'       => 22,
                 'category'    => 'Deep Sea Gear',
+                'category_id' => $catMap['Deep Sea Gear']->id ?? null,
                 'image_url'   => 'images/products/fishing-reel.png',
                 'sold_count'  => 230,
                 'rating'      => 4.7,
@@ -158,7 +186,7 @@ class DemoSeeder extends Seeder
             ['user_id' => $seller3->id],
             [
                 'name' => 'Coral Guardian Store',
-                'description' => 'Peralatan penyelamatan maritim, dry bag waterproof, dan senter bawah air.',
+                'description' => 'Peralatan penyelamatkan maritim, dry bag waterproof, dan senter bawah air.',
             ]
         );
 
@@ -170,6 +198,7 @@ class DemoSeeder extends Seeder
                 'price'       => 120000.00,
                 'stock'       => 35,
                 'category'    => 'Aqua Safety',
+                'category_id' => $catMap['Aqua Safety']->id ?? null,
                 'image_url'   => 'images/products/life-vest.png',
                 'sold_count'  => 420,
                 'rating'      => 4.9,
@@ -182,6 +211,7 @@ class DemoSeeder extends Seeder
                 'price'       => 220000.00,
                 'stock'       => 18,
                 'category'    => 'Marine Electronics',
+                'category_id' => $catMap['Marine Electronics']->id ?? null,
                 'image_url'   => 'images/products/waterproof-flashlight.png',
                 'sold_count'  => 155,
                 'rating'      => 4.5,
@@ -194,6 +224,7 @@ class DemoSeeder extends Seeder
                 'price'       => 95000.00,
                 'stock'       => 45,
                 'category'    => 'Deck Wear',
+                'category_id' => $catMap['Deck Wear']->id ?? null,
                 'image_url'   => 'images/products/dry-bag.png',
                 'sold_count'  => 680,
                 'rating'      => 4.8,
@@ -247,6 +278,7 @@ class DemoSeeder extends Seeder
                 'price'       => 550000.00,
                 'stock'       => 15,
                 'category'    => 'Sailing Apparel',
+                'category_id' => $catMap['Sailing Apparel']->id ?? null,
                 'image_url'   => 'images/products/parka-jacket.png',
                 'sold_count'  => 143,
                 'rating'      => 4.8,
@@ -259,6 +291,7 @@ class DemoSeeder extends Seeder
                 'price'       => 150000.00,
                 'stock'       => 30,
                 'category'    => 'Deck Wear',
+                'category_id' => $catMap['Deck Wear']->id ?? null,
                 'image_url'   => 'images/products/polarized-sunglasses.png',
                 'sold_count'  => 390,
                 'rating'      => 4.6,
@@ -271,6 +304,7 @@ class DemoSeeder extends Seeder
                 'price'       => 95000.00,
                 'stock'       => 50,
                 'category'    => 'Sailing Apparel',
+                'category_id' => $catMap['Sailing Apparel']->id ?? null,
                 'image_url'   => 'images/products/anchor-tshirt.png',
                 'sold_count'  => 1240,
                 'rating'      => 4.9,

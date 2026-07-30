@@ -177,10 +177,15 @@ class CheckoutController extends Controller
             return redirect()->route('cart.index')->with('error', 'Keranjang Anda kosong.');
         }
 
-        // Group cart items by store
-        $groupedCart = $cartItems->groupBy(function ($item) {
-            return $item->product->store_id ?? 0;
-        });
+        // Check if any cart item belongs to user's own store
+        $userStore = $user->store;
+        if ($userStore) {
+            foreach ($cartItems as $item) {
+                if ($item->product->store_id === $userStore->id) {
+                    return redirect()->route('cart.index')->with('error', 'Anda tidak dapat memproses checkout untuk produk dari toko Anda sendiri.');
+                }
+            }
+        }
 
         // Check product stock for all items
         foreach ($cartItems as $item) {
@@ -188,6 +193,11 @@ class CheckoutController extends Controller
                 return redirect()->route('cart.index')->with('error', 'Stok produk "' . $item->product->name . '" tidak mencukupi (tersisa ' . $item->product->stock . ').');
             }
         }
+
+        // Group items by store
+        $groupedCart = $cartItems->groupBy(function ($item) {
+            return $item->product->store_id ?? 0;
+        });
 
         $selectedAddress = $user->deliveryAddresses()->find($request->delivery_address_id);
         $storeCourierOptions = $selectedAddress ? $this->getShippingOptionsForStores($groupedCart, $selectedAddress) : [];
@@ -319,7 +329,9 @@ class CheckoutController extends Controller
         }
 
         $firstOrder = reset($createdOrders);
-        return redirect()->route('checkout.success', $firstOrder->id)->with('success', 'Pembayaran berhasil! Pesanan Anda sedang diproses.');
+        return redirect()->route('buyer.orders.show', $firstOrder->id)
+            ->with('payment_success', true)
+            ->with('success', 'Pembayaran berhasil! Pesanan Anda sedang diproses oleh penjual.');
     }
 
     /**

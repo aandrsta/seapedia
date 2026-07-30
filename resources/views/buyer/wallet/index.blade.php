@@ -8,7 +8,7 @@
         
         <!-- Breadcrumb & Header -->
         <div class="mb-8 flex items-center justify-between">
-            <x-back-button :href="route('profile')" label="Kembali ke Profil" />
+            <x-back-button :href="route('profile')" label="Kembali" />
         </div>
 
         <div class="mb-10 text-left animate-cinematic">

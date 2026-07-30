@@ -102,6 +102,11 @@ Route::middleware('auth')->group(function () {
             Route::put('/seller/store', [StoreController::class, 'update'])->name('seller.store.update');
 
             Route::resource('/seller/products', ProductController::class)->names('seller.products');
+
+            // Seller Orders Management Routes
+            Route::get('/seller/orders', [\App\Http\Controllers\Seller\OrderController::class, 'index'])->name('seller.orders.index');
+            Route::get('/seller/orders/{order}', [\App\Http\Controllers\Seller\OrderController::class, 'show'])->name('seller.orders.show');
+            Route::post('/seller/orders/{order}/process', [\App\Http\Controllers\Seller\OrderController::class, 'process'])->name('seller.orders.process');
         });
     });
 });

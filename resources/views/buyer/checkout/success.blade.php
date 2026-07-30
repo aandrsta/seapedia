@@ -51,7 +51,7 @@
                     Lanjut Belanja
                 </a>
                 <a href="{{ route('home') }}" class="btn btn-primary btn-md rounded-xl text-xs font-bold">
-                    Kembali ke Beranda
+                    Kembali
                 </a>
             </div>
 

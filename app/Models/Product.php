@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = ['store_id', 'name', 'description', 'price', 'stock', 'image_url', 'category', 'sold_count', 'rating'];
+    protected $fillable = ['store_id', 'category_id', 'name', 'description', 'price', 'stock', 'image_url', 'category', 'sold_count', 'rating'];
 
     protected $casts = [
         'price'      => 'decimal:2',
@@ -14,6 +14,11 @@ class Product extends Model
         'sold_count' => 'integer',
         'rating'     => 'decimal:1',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 
     public function getImageSrcAttribute()
     {

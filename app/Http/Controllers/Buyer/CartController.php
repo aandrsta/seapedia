@@ -36,10 +36,22 @@ class CartController extends Controller
             'quantity' => ['required', 'integer', 'min:1'],
         ]);
 
-        $product = Product::findOrFail($request->product_id);
+        $product = Product::with('store')->findOrFail($request->product_id);
+
+        // Prevent buying products from user's own store
+        $userStore = auth()->user()->store;
+        if ($userStore && $product->store_id === $userStore->id) {
+            if ($request->wantsJson()) {
+                return response()->json(['message' => 'Anda tidak dapat membeli produk dari toko Anda sendiri.'], 403);
+            }
+            return redirect()->back()->with('error', 'Anda tidak dapat membeli produk dari toko Anda sendiri.');
+        }
 
         // Check stock availability
         if ($request->quantity > $product->stock) {
+            if ($request->wantsJson()) {
+                return response()->json(['message' => 'Jumlah melebihi stok produk yang tersedia (' . $product->stock . ').'], 422);
+            }
             return redirect()->back()->with('error', 'Jumlah melebihi stok produk yang tersedia (' . $product->stock . ').');
         }
 

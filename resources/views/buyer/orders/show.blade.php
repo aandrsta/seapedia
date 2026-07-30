@@ -8,7 +8,7 @@
         
         <!-- Back Button -->
         <div class="mb-8 flex items-center justify-between">
-            <x-back-button :href="route('buyer.orders.index')" label="Kembali ke Riwayat Pesanan" />
+            <x-back-button :href="route('buyer.orders.index')" label="Kembali" />
             <span class="text-xs font-bold text-sand-500 uppercase tracking-widest font-mono">#{{ $order->order_number }}</span>
         </div>
 
@@ -47,8 +47,12 @@
             <!-- Store Card -->
             <div class="bg-white rounded-[20px] border border-sand-300 shadow-warm p-6 space-y-4">
                 <div class="flex items-center gap-3 pb-3 border-b border-sand-200">
-                    <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-black text-xs shrink-0">
-                        {{ strtoupper(substr($order->store->name ?? 'SEAPEDIA', 0, 2)) }}
+                    <div class="w-9 h-9 rounded-lg overflow-hidden border border-sand-200 shrink-0 bg-teal-600 text-white flex items-center justify-center font-black text-xs">
+                        @if($order->store && $order->store->logo_url)
+                            <img src="{{ $order->store->logo_url }}" alt="{{ $order->store->name }}" class="w-full h-full object-cover">
+                        @else
+                            {{ strtoupper(substr($order->store->name ?? 'SEAPEDIA', 0, 2)) }}
+                        @endif
                     </div>
                     <div>
                         <h3 class="text-xs font-black text-navy-900 uppercase tracking-wider">{{ $order->store->name ?? 'Toko Seapedia' }}</h3>
@@ -171,4 +175,78 @@
 
     </div>
 </div>
+
+@if(session('payment_success'))
+    <!-- Payment Success Animation Modal -->
+    <div x-data="{ show: true }" 
+         x-show="show" 
+         x-cloak
+         x-init="setTimeout(() => show = false, 4500)"
+         class="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-300"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95">
+        
+        <div class="bg-white rounded-[28px] border border-sand-300 p-8 sm:p-10 text-center shadow-[0_25px_60px_rgba(0,0,0,0.3)] max-w-md w-full space-y-6 relative overflow-hidden animate-cinematic" @click.away="show = false">
+            
+            <!-- Confetti/Light Glow behind icon -->
+            <div class="absolute -top-12 -left-12 w-40 h-40 bg-emerald-400/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-teal-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+            <!-- Animated Success Checkmark Icon -->
+            <div class="w-24 h-24 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto shadow-lg border-2 border-emerald-200/80 relative">
+                <svg class="w-14 h-14" viewBox="0 0 52 52">
+                    <circle class="animate-checkmark-circle" cx="26" cy="26" r="23" fill="none"/>
+                    <path class="animate-checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <div class="space-y-1.5">
+                <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                    TRANSAKSI PEMBAYARAN BERHASIL
+                </span>
+                <h2 class="text-2xl font-black text-navy-900 tracking-tight pt-2">Pembayaran Berhasil!</h2>
+                <p class="text-xs text-sand-500 font-medium leading-relaxed max-w-xs mx-auto">
+                    Saldo Wallet Anda telah terpotong. Pesanan <strong class="text-navy-900 font-mono">#{{ $order->order_number }}</strong> berhasil dibuat dan sedang diproses penjual.
+                </p>
+            </div>
+
+            <div class="bg-sand-50 rounded-xl p-3.5 border border-sand-200 text-xs flex items-center justify-between">
+                <span class="text-sand-500 font-bold">Total Pembayaran</span>
+                <span class="font-black text-teal-700 text-sm">Rp {{ number_format($order->total, 0, ',', '.') }}</span>
+            </div>
+
+            <button @click="show = false" class="btn btn-primary w-full py-3 text-xs font-black tracking-wider uppercase rounded-xl shadow-md">
+                Lihat Detail Pesanan
+            </button>
+        </div>
+    </div>
+
+    <style>
+        @keyframes checkmark-circle {
+            0% { stroke-dashoffset: 166; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes checkmark-check {
+            0% { stroke-dashoffset: 48; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .animate-checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke: #10B981;
+            fill: none;
+            animation: checkmark-circle 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .animate-checkmark-check {
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: checkmark-check 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
+        }
+    </style>
+@endif
 @endsection

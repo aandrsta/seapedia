@@ -226,7 +226,7 @@
 
             <!-- Breadcrumb & Header -->
             <div class="mb-8 flex items-center justify-between">
-                <x-back-button :href="route('profile')" label="Kembali ke Profil" />
+                <x-back-button :href="route('profile')" label="Kembali" />
                 <button @click="openAddModal()"
                     class="inline-flex items-center gap-2 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all transform active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">

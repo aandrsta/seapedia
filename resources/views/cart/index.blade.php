@@ -89,7 +89,7 @@
         
         <!-- Header & Breadcrumb -->
         <div class="mb-8 flex items-center justify-between">
-            <x-back-button :href="route('products.index')" label="Kembali ke Katalog" />
+            <x-back-button :href="route('products.index')" label="Kembali" />
             <span class="text-xs font-bold text-sand-500 uppercase tracking-widest" x-text="'KERANJANG (' + getTotalCartItemsCount() + ' ITEM)'">
                 KERANJANG ({{ $groupedCart->flatten()->sum('quantity') }} ITEM)
             </span>

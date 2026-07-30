@@ -6,7 +6,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     
     <!-- Back Button -->
-     <x-back-button :href="route('home')" class="mb-8" label="Kembali ke Katalog" />
+     <x-back-button :href="route('home')" class="mb-8" label="Kembali" />
 
     <!-- Product Grid Detail Container (Rounded Tokopedia-Style Layout) -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -88,7 +88,7 @@
                             <input type="hidden" name="product_id" value="{{ $product->id }}">
                             
                             <div>
-                                <label class="block text-xs font-bold text-navy-800 mb-1.5">Atur Jumlah Pembelian</label>
+                                
                                 <div class="flex items-center gap-3">
                                     <div class="flex items-center border border-sand-300 rounded-xl bg-sand-50 p-1">
                                         <button type="button" @click="if (qty > 1) qty--" 

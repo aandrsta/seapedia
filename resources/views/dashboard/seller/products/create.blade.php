@@ -26,6 +26,22 @@
                 @enderror
             </div>
 
+            <!-- Category -->
+            <div>
+                <label for="category_id" class="label">Kategori Produk</label>
+                <select id="category_id" name="category_id" class="input @error('category_id') input-error @enderror">
+                    <option value="">-- Pilih Kategori --</option>
+                    @foreach($categories as $cat)
+                        <option value="{{ $cat->id }}" {{ old('category_id') == $cat->id ? 'selected' : '' }}>
+                            {{ $cat->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('category_id')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
+            </div>
+
             <!-- Price & Stock Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <!-- Price -->

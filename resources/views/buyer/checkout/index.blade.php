@@ -56,7 +56,7 @@
         
         <!-- Breadcrumb & Header -->
         <div class="mb-8 flex items-center justify-between">
-            <x-back-button :href="route('cart.index')" label="Kembali ke Keranjang" />
+            <x-back-button :href="route('cart.index')" label="Kembali" />
             <span class="text-xs font-bold text-sand-500 uppercase tracking-widest">CHECKOUT PEMBAYARAN</span>
         </div>
 
