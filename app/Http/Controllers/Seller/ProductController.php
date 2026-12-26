@@ -32,7 +32,8 @@ class ProductController extends Controller
     public function create()
     {
         $this->ensureHasStore();
-        return view('dashboard.seller.products.create');
+        $categories = \App\Models\Category::all();
+        return view('dashboard.seller.products.create', compact('categories'));
     }
 
     public function store(StoreProductRequest $request)
@@ -43,12 +44,19 @@ class ProductController extends Controller
         // Handle image upload
         $imageUrl = null;
         if ($request->hasFile('product_image')) {
-            $path     = $request->file('product_image')->store('products', 'public');
-            $imageUrl = Storage::disk('public')->url($path);
+            $imageUrl = $request->file('product_image')->store('products', 'public');
+        }
+
+        $categoryName = null;
+        if ($request->filled('category_id')) {
+            $cat = \App\Models\Category::find($request->category_id);
+            $categoryName = $cat ? $cat->name : null;
         }
 
         $store->products()->create([
             'name'        => $request->name,
+            'category_id' => $request->category_id,
+            'category'    => $categoryName,
             'description' => $request->description,
             'price'       => $request->price,
             'stock'       => $request->stock,
@@ -62,8 +70,9 @@ class ProductController extends Controller
     {
         $this->ensureHasStore();
         $this->authorizeProductOwnership($product);
+        $categories = \App\Models\Category::all();
 
-        return view('dashboard.seller.products.edit', compact('product'));
+        return view('dashboard.seller.products.edit', compact('product', 'categories'));
     }
 
     public function update(UpdateProductRequest $request, Product $product)
@@ -83,12 +92,19 @@ class ProductController extends Controller
         if ($request->hasFile('product_image')) {
             // Delete old image first
             $this->deleteImageFromStorage($product->image_url);
-            $path     = $request->file('product_image')->store('products', 'public');
-            $imageUrl = Storage::disk('public')->url($path);
+            $imageUrl = $request->file('product_image')->store('products', 'public');
+        }
+
+        $categoryName = $product->category;
+        if ($request->filled('category_id')) {
+            $cat = \App\Models\Category::find($request->category_id);
+            $categoryName = $cat ? $cat->name : null;
         }
 
         $product->update([
             'name'        => $request->name,
+            'category_id' => $request->category_id,
+            'category'    => $categoryName,
             'description' => $request->description,
             'price'       => $request->price,
             'stock'       => $request->stock,

@@ -7,7 +7,6 @@ use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\Seller\StoreController as ApiStoreController;
 use App\Http\Controllers\Api\Seller\ProductController as ApiProductController;
-
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -30,6 +29,12 @@ Route::get('/reviews', [ReviewController::class, 'index']);
 Route::post('/reviews', [ReviewController::class, 'store']); // allows guests/logged-in users
 
 Route::get('/stores/{id}', [ApiStoreController::class, 'getStorePublic']);
+
+// Location API Proxy Routes
+Route::get('/location/provinces', [\App\Http\Controllers\Api\LocationController::class, 'provinces']);
+Route::get('/location/regencies/{provinceId}', [\App\Http\Controllers\Api\LocationController::class, 'regencies']);
+Route::get('/location/districts/{regencyId}', [\App\Http\Controllers\Api\LocationController::class, 'districts']);
+Route::get('/location/subdistricts/{districtId}', [\App\Http\Controllers\Api\LocationController::class, 'subdistricts']);
 
 // Protected API routes
 Route::middleware('auth:sanctum')->group(function () {

@@ -47,14 +47,13 @@ class EnsureRoleSelected
                     return $next($request);
                 }
 
-                // If they only have ONE role, auto-select it
-                if (count($roles) === 1) {
+                // Default to buyer if available, otherwise first role
+                if (in_array('buyer', $roles)) {
+                    session(['active_role' => 'buyer']);
+                } else {
                     session(['active_role' => $roles[0]]);
-                    return $next($request);
                 }
-
-                // Multiple roles, redirect to select-role page
-                return redirect()->route('select-role');
+                return $next($request);
             }
         }
 

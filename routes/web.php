@@ -46,14 +46,41 @@ Route::middleware('auth')->group(function () {
     Route::post('/select-role', [RoleSelectionController::class, 'select'])->name('select-role.store');
     
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/profile/partnership', [ProfileController::class, 'partnership'])->name('profile.partnership');
     Route::post('/profile/partnership', [ProfileController::class, 'storePartnership'])->name('profile.partnership.store');
 
     // Dashboard routes protected by active role middleware
     Route::middleware(['ensure_role'])->group(function () {
         Route::get('/dashboard/buyer', function () {
-            return view('dashboard.buyer.index');
+            return redirect()->route('home');
         })->middleware('role:buyer')->name('dashboard.buyer');
+
+        // Buyer Specific Routes
+        Route::middleware('role:buyer')->group(function () {
+            Route::get('/buyer/wallet', [\App\Http\Controllers\Buyer\WalletController::class, 'index'])->name('buyer.wallet');
+            Route::post('/buyer/wallet/topup', [\App\Http\Controllers\Buyer\WalletController::class, 'topup'])->name('buyer.wallet.topup');
+
+            // Address Management Routes
+            Route::get('/buyer/addresses', [\App\Http\Controllers\Buyer\AddressController::class, 'index'])->name('buyer.addresses.index');
+            Route::post('/buyer/addresses', [\App\Http\Controllers\Buyer\AddressController::class, 'store'])->name('buyer.addresses.store');
+            Route::put('/buyer/addresses/{address}', [\App\Http\Controllers\Buyer\AddressController::class, 'update'])->name('buyer.addresses.update');
+            Route::delete('/buyer/addresses/{address}', [\App\Http\Controllers\Buyer\AddressController::class, 'destroy'])->name('buyer.addresses.destroy');
+            // Cart Routes
+            Route::get('/cart', [\App\Http\Controllers\Buyer\CartController::class, 'index'])->name('cart.index');
+            Route::post('/cart/add', [\App\Http\Controllers\Buyer\CartController::class, 'store'])->name('cart.store');
+            Route::put('/cart/{cartItem}', [\App\Http\Controllers\Buyer\CartController::class, 'update'])->name('cart.update');
+            Route::delete('/cart/{cartItem}', [\App\Http\Controllers\Buyer\CartController::class, 'destroy'])->name('cart.destroy');
+
+            // Checkout Routes
+            Route::get('/checkout', [\App\Http\Controllers\Buyer\CheckoutController::class, 'index'])->name('checkout.index');
+            Route::post('/checkout/process', [\App\Http\Controllers\Buyer\CheckoutController::class, 'process'])->name('checkout.process');
+            Route::get('/checkout/success/{order}', [\App\Http\Controllers\Buyer\CheckoutController::class, 'success'])->name('checkout.success');
+
+            // Order History Routes
+            Route::get('/buyer/orders', [\App\Http\Controllers\Buyer\OrderHistoryController::class, 'index'])->name('buyer.orders.index');
+            Route::get('/buyer/orders/{order}', [\App\Http\Controllers\Buyer\OrderHistoryController::class, 'show'])->name('buyer.orders.show');
+        });
 
         Route::get('/dashboard/seller', function () {
             return view('dashboard.seller.index');
@@ -75,6 +102,11 @@ Route::middleware('auth')->group(function () {
             Route::put('/seller/store', [StoreController::class, 'update'])->name('seller.store.update');
 
             Route::resource('/seller/products', ProductController::class)->names('seller.products');
+
+            // Seller Orders Management Routes
+            Route::get('/seller/orders', [\App\Http\Controllers\Seller\OrderController::class, 'index'])->name('seller.orders.index');
+            Route::get('/seller/orders/{order}', [\App\Http\Controllers\Seller\OrderController::class, 'show'])->name('seller.orders.show');
+            Route::post('/seller/orders/{order}/process', [\App\Http\Controllers\Seller\OrderController::class, 'process'])->name('seller.orders.process');
         });
     });
 });

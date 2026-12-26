@@ -38,7 +38,7 @@ class ProductCatalogController extends Controller
 
     public function showStore($id)
     {
-        $store = \App\Models\Store::with('products')->findOrFail($id);
+        $store = \App\Models\Store::with(['products.store'])->findOrFail($id);
         return view('stores.show', compact('store'));
     }
 }

@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'username',
         'email',
+        'avatar',
         'password',
     ];
 
@@ -64,6 +65,11 @@ class User extends Authenticatable
         return $this->hasMany(DeliveryAddress::class);
     }
 
+    public function deliveryAddresses()
+    {
+        return $this->hasMany(DeliveryAddress::class);
+    }
+
     public function cartItems()
     {
         return $this->hasMany(CartItem::class);
@@ -77,5 +83,13 @@ class User extends Authenticatable
     public function hasRole($role)
     {
         return $this->roles()->where('role', $role)->exists();
+    }
+
+    public function getAvatarUrlAttribute()
+    {
+        if ($this->avatar) {
+            return asset('storage/' . $this->avatar);
+        }
+        return null;
     }
 }

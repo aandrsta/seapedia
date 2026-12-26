@@ -44,7 +44,7 @@
             </label>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-lg w-full mt-4 font-black tracking-widest text-white rounded-[8px] shadow-md">
+        <button type="submit" class="btn btn-light btn-lg w-full mt-4 font-black tracking-widest text-white rounded-[8px] shadow-md">
             MASUK APLIKASI
         </button>
     </form>

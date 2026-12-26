@@ -21,7 +21,7 @@
     <!-- Navigation Buttons -->
     <div class="flex flex-col sm:flex-row gap-4">
         <a href="{{ route('home') }}" class="btn btn-primary text-xs font-black tracking-widest uppercase py-3.5 px-8 rounded-[8px]">
-            Kembali ke Beranda
+            Kembali
         </a>
         <a href="{{ route('products.index') }}" class="btn btn-outline text-xs font-black tracking-widest uppercase py-3.5 px-8 rounded-[8px]">
             Lihat Semua Produk

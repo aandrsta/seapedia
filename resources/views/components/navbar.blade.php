@@ -26,12 +26,19 @@
             <!-- Right Side: Cart + Auth -->
             <div class="flex items-center gap-3">
 
-                <!-- Cart Icon (Always Visible) -->
-                <a href="{{ auth()->check() ? '#' : route('login') }}" id="navbar-cart-btn" class="relative p-2 text-navy-800 hover:text-teal-600 transition-colors" title="Keranjang">
+                <!-- Cart Icon -->
+                @php
+                    $cartCount = auth()->check() ? \App\Models\CartItem::where('user_id', auth()->id())->sum('quantity') : 0;
+                @endphp
+                <a href="{{ auth()->check() ? (session('active_role') === 'buyer' ? route('cart.index') : '#') : route('login') }}" id="navbar-cart-btn" class="relative p-2 text-navy-800 hover:text-teal-600 transition-colors" title="Keranjang">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
                     </svg>
-                    <span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-coral-500 text-white text-[9px] font-black rounded-sea flex items-center justify-center leading-none">0</span>
+                    @if($cartCount > 0)
+                        <span id="navbar-cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-coral-500 text-white text-[9px] font-black rounded-full flex items-center justify-center leading-none animate-pulse shadow-sm">{{ $cartCount }}</span>
+                    @else
+                        <span id="navbar-cart-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-sand-300 text-navy-700 text-[9px] font-black rounded-full flex items-center justify-center leading-none">0</span>
+                    @endif
                 </a>
 
                 @auth
@@ -41,12 +48,16 @@
                             id="navbar-profile-btn"
                             @click="profileOpen = !profileOpen"
                             :class="profileOpen ? 'ring-2 ring-teal-400 ring-offset-2 scale-105' : 'hover:scale-105'"
-                            class="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 text-white font-extrabold text-[11px] shadow-warm-sm border border-teal-300 transition-all duration-150 shrink-0 cursor-pointer focus:outline-none"
+                            class="flex items-center justify-center w-8 h-8 rounded-full overflow-hidden bg-gradient-to-br from-teal-400 to-teal-600 text-white font-extrabold text-[11px] shadow-warm-sm border border-teal-300 transition-all duration-150 shrink-0 cursor-pointer focus:outline-none"
                             title="Profil Saya"
                             aria-haspopup="true"
                             :aria-expanded="profileOpen"
                         >
-                            {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                            @if(auth()->user()->avatar_url)
+                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="w-full h-full object-cover">
+                            @else
+                                {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                            @endif
                         </button>
 
                         <!-- Profile Dropdown Panel -->
@@ -65,12 +76,16 @@
                             <div class="px-4 py-4 bg-gradient-to-br from-teal-600 to-teal-700 relative overflow-hidden">
                                 <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 16px 16px;"></div>
                                 <div class="relative flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center font-black text-white text-sm shrink-0">
-                                        {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                                    <div class="w-10 h-10 rounded-full overflow-hidden bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center font-black text-white text-sm shrink-0">
+                                        @if(auth()->user()->avatar_url)
+                                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="w-full h-full object-cover">
+                                        @else
+                                            {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                                        @endif
                                     </div>
                                     <div class="min-w-0">
                                         <p class="text-white font-black text-sm leading-tight truncate">{{ auth()->user()->name }}</p>
-                                        <p class="text-teal-100 text-[10px] font-medium truncate">@ {{ auth()->user()->username }}</p>
+                                        <p class="text-teal-100 text-[10px] font-medium truncate"> {{ '@' . auth()->user()->username }}</p>
                                     </div>
                                 </div>
                                 @if(session('active_role'))
@@ -85,7 +100,8 @@
 
                             <!-- Menu Items -->
                             <div class="py-2">
-                                <!-- Lihat Profil -->
+                                @if(session('active_role') == "buyer")
+                                 <!-- Lihat Profil -->
                                 <a href="{{ route('profile') }}"
                                    @click="profileOpen = false"
                                    class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-navy-800 hover:bg-sand-50 hover:text-teal-700 transition-colors group">
@@ -101,7 +117,7 @@
                                 </a>
 
                                 <!-- Riwayat Pesanan -->
-                                <a href="#"
+                                <a href="{{ route('buyer.orders.index') }}"
                                    @click="profileOpen = false"
                                    class="flex items-center gap-3 px-4 py-3 text-xs font-bold text-navy-800 hover:bg-sand-50 hover:text-teal-700 transition-colors group">
                                     <span class="w-8 h-8 rounded-[10px] bg-sand-100 group-hover:bg-teal-100 flex items-center justify-center transition-colors shrink-0">
@@ -114,6 +130,7 @@
                                         <p class="text-[10px] font-medium text-sand-400 mt-0.5">Lacak & kelola pesanan</p>
                                     </div>
                                 </a>
+                                @endif
 
 
                                 @if(in_array(session('active_role'), ['seller', 'driver', 'admin']))
@@ -215,7 +232,7 @@
                         <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path></svg>
                         Profil Saya
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-xs font-black uppercase tracking-widest text-navy-900 hover:bg-sand-50 transition-colors">
+                    <a href="{{ route('buyer.orders.index') }}" class="flex items-center gap-3 px-3 py-2.5 text-xs font-black uppercase tracking-widest text-navy-900 hover:bg-sand-50 transition-colors">
                         <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"></path></svg>
                         Riwayat Pesanan
                     </a>

@@ -1,26 +1,65 @@
+# Laravel / PHP
+/vendor
+.env
+.env.*
+!.env.example
+/storage/*.key
+.phpunit.result.cache
 /.phpunit.cache
+
+# Node / Frontend
 /node_modules
 /public/build
 /public/hot
 /public/storage
-/storage/*.key
-/vendor
-.env
-.env.backup
-.env.production
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
-/.fleet
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Laravel runtime
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# Keep directory structure
+!/storage/framework/cache/.gitignore
+!/storage/framework/sessions/.gitignore
+!/storage/framework/views/.gitignore
+!/storage/logs/.gitignore
+
+# IDE / Editors
 /.idea
 /.vscode
+/.fleet
+
+# AI tools
 /.gemini
 /.claude
 /.impeccable
-*.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary / backup files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+
+# Local auth/config
+auth.json
+
+# Homestead
+Homestead.json
+Homestead.yaml
+
+# Project-specific docs
 /Tugas Software Engineering Academy COMPFEST 18.pdf
 /DESIGN.md
 /PRODUCT.md
+/implementation_plan.md

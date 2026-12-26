@@ -85,9 +85,15 @@
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
                 Kelola Produk
             </a>
-            <a href="#" class="sidebar-item opacity-40 cursor-not-allowed">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                Pesanan Masuk <span class="ml-auto text-[9px] bg-navy-600 px-1.5 py-0.5 rounded">Soon</span>
+            @php
+                $pendingOrdersCount = auth()->user()->store ? \App\Models\Order::where('store_id', auth()->user()->store->id)->where('status', 'sedang_dikemas')->count() : 0;
+            @endphp
+            <a href="{{ route('seller.orders.index') }}" class="sidebar-item {{ request()->routeIs('seller.orders.*') ? 'sidebar-item-active' : 'hover:bg-navy-600' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                Pesanan Masuk
+                @if($pendingOrdersCount > 0)
+                    <span class="ml-auto text-[10px] bg-amber-500 text-white font-black px-2 py-0.5 rounded-full shadow-xs">{{ $pendingOrdersCount }}</span>
+                @endif
             </a>
             <a href="#" class="sidebar-item opacity-40 cursor-not-allowed">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2"></path></svg>

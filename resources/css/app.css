@@ -10,35 +10,35 @@
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center px-5 py-2.5 text-xs uppercase tracking-wider font-extrabold rounded-[8px] transition-all duration-100 focus:outline-none focus:ring-2 focus:ring-offset-2;
+        @apply inline-flex items-center justify-center px-5 py-2.5 text-xs uppercase tracking-wider font-extrabold rounded-xl transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
     }
     
     .btn-primary {
-        @apply bg-teal-800 hover:bg-teal-700 text-white shadow-warm hover:shadow-warm-md focus:ring-teal-800/50;
+        @apply bg-teal-600 hover:bg-teal-700 text-white shadow-warm hover:shadow-md focus:ring-teal-500/50 border border-teal-500/30;
     }
     
     .btn-secondary {
-        @apply bg-navy-900 hover:bg-navy-800 text-white shadow-warm hover:shadow-warm-md focus:ring-navy-900/50;
+        @apply bg-navy-800 hover:bg-navy-900 text-white shadow-warm hover:shadow-md focus:ring-navy-800/50 border border-navy-700/30;
     }
 
     .btn-light {
-         @apply bg-teal-700 hover:bg-teal-800 text-white shadow-warm hover:shadow-warm-md focus:ring-teal-800/50;
+         @apply bg-teal-500 hover:bg-teal-600 text-white shadow-warm hover:shadow-md focus:ring-teal-500/50;
     }
     
     .btn-ghost {
-        @apply bg-transparent hover:bg-sand-100 text-navy-800;
+        @apply bg-transparent hover:bg-sand-200/60 text-navy-800 focus:ring-sand-300;
     }
     
     .btn-outline {
-        @apply bg-transparent border-2 border-navy-800 text-navy-800 hover:bg-navy-800 hover:text-white;
+        @apply bg-transparent border-2 border-teal-600 text-teal-700 hover:bg-teal-600 hover:text-white focus:ring-teal-500/50;
     }
     
     .btn-lg {
-        @apply px-8 py-4 text-sm tracking-widest;
+        @apply px-8 py-3.5 text-xs tracking-widest rounded-xl;
     }
     
     .btn-sm {
-        @apply px-4 py-2 text-[10px];
+        @apply px-3.5 py-1.5 text-[10px] rounded-xl;
     }
     
     .card {

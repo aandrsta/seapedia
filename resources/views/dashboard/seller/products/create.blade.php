@@ -4,7 +4,7 @@
 @section('page_title', 'Unggah Produk Jualan')
 
 @section('content')
-<div class="max-w-2xl">
+<div class="max-w-2xl mx-auto">
     <div class="card p-8 bg-white border border-sand-300 shadow-warm">
         <div class="mb-6">
             <h2 class="text-xl font-bold text-navy-800 mb-1">Unggah Produk Baru</h2>
@@ -22,6 +22,22 @@
                        class="input @error('name') input-error @enderror" 
                        placeholder="Contoh: Ikan Kakap Segar Premium" required autofocus>
                 @error('name')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Category -->
+            <div>
+                <label for="category_id" class="label">Kategori Produk</label>
+                <select id="category_id" name="category_id" class="input @error('category_id') input-error @enderror">
+                    <option value="">-- Pilih Kategori --</option>
+                    @foreach($categories as $cat)
+                        <option value="{{ $cat->id }}" {{ old('category_id') == $cat->id ? 'selected' : '' }}>
+                            {{ $cat->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('category_id')
                     <p class="form-error">{{ $message }}</p>
                 @enderror
             </div>
@@ -166,6 +182,33 @@ function mediaPicker() {
         },
 
         loadPreview(file) {
+            const maxMB = 2;
+            const maxSize = maxMB * 1024 * 1024;
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/jpg'];
+
+            if (file.type && !validTypes.includes(file.type.toLowerCase())) {
+                const msg = 'Format file tidak didukung! Harap unggah foto berformat JPG, PNG, atau WebP.';
+                if (window.Alpine && window.Alpine.store('toast')) {
+                    window.Alpine.store('toast').add(msg, 'error', 7000);
+                } else {
+                    alert(msg);
+                }
+                this.clearFile();
+                return;
+            }
+
+            if (file.size > maxSize) {
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                const msg = `Ukuran foto (${sizeMB}MB) terlalu besar! Maksimal ukuran foto adalah ${maxMB}MB.`;
+                if (window.Alpine && window.Alpine.store('toast')) {
+                    window.Alpine.store('toast').add(msg, 'error', 7000);
+                } else {
+                    alert(msg);
+                }
+                this.clearFile();
+                return;
+            }
+
             this.fileName = file.name + ' (' + (file.size / 1024).toFixed(0) + ' KB)';
             const reader  = new FileReader();
             reader.onload = (e) => { this.preview = e.target.result; };
